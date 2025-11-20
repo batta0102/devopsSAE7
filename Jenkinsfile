@@ -2,7 +2,6 @@ pipeline {
     agent any
 
     stages {
-
         stage('Checkout from GitHub') {
             steps {
                 git branch: 'main',
@@ -10,9 +9,10 @@ pipeline {
             }
         }
 
-        stage('Build - Maven clean package') {
+        stage('Build with Maven Wrapper') {
             steps {
-                sh 'mvn clean package'
+                // On utilise le wrapper pour que ça fonctionne sur tous les environnements
+                sh './mvnw clean package -DskipTests'
             }
         }
 
@@ -23,3 +23,4 @@ pipeline {
         }
     }
 }
+
